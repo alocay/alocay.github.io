@@ -27,32 +27,120 @@ const PROFESSIONAL = [
     },
 ];
 
-const PROJECTS = [
+type ProjectLink = { label: string; url: string };
+
+type Project = {
+    name: string;
+    dates: string;
+    description: string;
+    links: ProjectLink[];
+    aiAssisted?: boolean;
+};
+
+const EVE_TOOLS: Project[] = [
+    {
+        name: 'Loss Ledger',
+        dates: '2026',
+        description: 'ISK loss/kill aggregator for EVE alliances, characters, and sov systems — top victims, ships, and system breakdowns.',
+        aiAssisted: true,
+        links: [
+            { label: 'Live site', url: 'https://eve-loss.netlify.app' },
+        ],
+    },
+    {
+        name: 'Wormhole Broker',
+        dates: '2026',
+        description: 'Marketplace for buying and selling wormhole systems in EVE Online — browse, list, and manage listings with EVE SSO auth.',
+        aiAssisted: true,
+        links: [
+            { label: 'Live site', url: 'https://wormhole.sale' },
+        ],
+    },
+    {
+        name: 'Wallet Lens',
+        dates: '2026',
+        description: 'EVE Online wallet ledger analysis tool.',
+        aiAssisted: true,
+        links: [
+            { label: 'GitHub', url: 'https://github.com/alocay/eve-ledger' },
+        ],
+    },
+];
+
+const PACKAGES: Project[] = [
+    {
+        name: 'eve-starmap',
+        dates: '2026',
+        description: 'EVE Online starmap rendering library — core renderer plus a React wrapper, with heatmap, region-label, and route-lookup layers.',
+        aiAssisted: true,
+        links: [
+            { label: 'npm: eve-starmap', url: 'https://www.npmjs.com/package/eve-starmap' },
+            { label: 'npm: eve-starmap-react', url: 'https://www.npmjs.com/package/eve-starmap-react' },
+            { label: 'Playground', url: 'https://alocay.github.io/eve-starmap/playground/index.html' },
+        ],
+    },
+];
+
+const OLDER_PROJECTS: Project[] = [
     {
         name: 'Announcord',
-        url: 'https://github.com/alocay/announcord',
         dates: '2018 – 2023',
         description: 'Discord bot that announces users entering and exiting voice channels using Amazon Polly TTS with customizable greetings and voice options.',
+        links: [
+            { label: 'GitHub', url: 'https://github.com/alocay/announcord' },
+        ],
     },
     {
         name: 'React Fuzzy / FuzzyJS',
-        url: 'https://alocay.github.io/react-image-fuzzy',
         dates: '2014 – 2018',
         description: 'FuzzyJS is an image filter/processing JavaScript library. React Fuzzy is a React component wrapper around it.',
+        links: [
+            { label: 'View', url: 'https://alocay.github.io/react-image-fuzzy' },
+        ],
     },
     {
         name: 'Potential Fields / Flies',
-        url: null,
         dates: '2014',
         description: 'Potential fields visualization and boids flock algorithm visualization, both built with paper.js.',
+        links: [],
     },
     {
         name: 'Escape',
-        url: 'https://alocay.github.io/escape-minigame/',
         dates: '2014',
         description: 'A mini-game exploring masking and shadows using paper.js.',
+        links: [
+            { label: 'View', url: 'https://alocay.github.io/escape-minigame/' },
+        ],
     },
 ];
+
+function ProjectEntry({ project }: { project: Project }) {
+    return (
+        <div className="exp__entry">
+            <div className="exp__project-name">
+                {project.name}
+                {project.aiAssisted && <span className="exp__ai-badge">AI Assisted</span>}
+            </div>
+            <div className="exp__dates">{project.dates}</div>
+            <p className="exp__description">{project.description}</p>
+            {project.links.length > 0 && (
+                <div className="exp__project-links">
+                    {project.links.map((link) => (
+                        <a
+                            key={link.url}
+                            className="exp__project-link"
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {link.label}<span className="exp__project-link-hint">↗</span>
+                        </a>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}
 
 function getInitialTab(): Tab {
     return window.location.hash === '#projects' ? 'projects' : 'professional';
@@ -112,17 +200,20 @@ function Exp() {
 
             {activeTab === 'projects' && (
                 <div>
-                    {PROJECTS.map((project) => (
-                        <div className="exp__entry" key={project.name}>
-                            <div className="exp__project-name">
-                                {project.url
-                                    ? <><a href={project.url} target="_blank" rel="noopener noreferrer">{project.name}</a><span className="exp__project-link-hint">↗</span></>
-                                    : project.name}
-                            </div>
-                            <div className="exp__dates">{project.dates}</div>
-                            <p className="exp__description">{project.description}</p>
-                        </div>
-                    ))}
+                    <div className="exp__subsection">
+                        <h3 className="exp__subsection-heading">EVE Online Tools</h3>
+                        {EVE_TOOLS.map((project) => <ProjectEntry project={project} key={project.name} />)}
+                    </div>
+
+                    <div className="exp__subsection">
+                        <h3 className="exp__subsection-heading">Packages &amp; Libraries</h3>
+                        {PACKAGES.map((project) => <ProjectEntry project={project} key={project.name} />)}
+                    </div>
+
+                    <div className="exp__subsection">
+                        <h3 className="exp__subsection-heading">Older</h3>
+                        {OLDER_PROJECTS.map((project) => <ProjectEntry project={project} key={project.name} />)}
+                    </div>
                 </div>
             )}
         </div>

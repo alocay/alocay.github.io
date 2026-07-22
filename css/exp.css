@@ -79,6 +79,9 @@
 }
 
 .exp__project-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   font-size: 13px;
   font-weight: var(--font-weight-heading);
   color: var(--color-accent);
@@ -86,13 +89,14 @@
   margin-bottom: 4px;
 }
 
-.exp__project-name a {
+.exp__ai-badge {
+  font-size: 8px;
   color: var(--color-accent);
-  text-decoration: none;
-}
-
-.exp__project-name a:hover {
-  opacity: 0.75;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid var(--color-accent);
+  border-radius: 3px;
+  padding: 1px 5px;
 }
 
 .exp__project-link-hint {
@@ -100,4 +104,41 @@
   color: var(--color-text-muted);
   letter-spacing: 1px;
   margin-left: 6px;
+}
+
+.exp__subsection {
+  margin-bottom: 32px;
+}
+
+.exp__subsection:last-child {
+  margin-bottom: 0;
+}
+
+.exp__subsection-heading {
+  font-size: 9px;
+  font-weight: var(--font-weight-heading);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0 0 16px;
+}
+
+.exp__project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.exp__project-link {
+  font-size: 10px;
+  color: var(--color-accent);
+  text-decoration: none;
+  border: 1px solid var(--color-surface);
+  border-radius: 3px;
+  padding: 3px 8px;
+}
+
+.exp__project-link:hover {
+  opacity: 0.75;
 }
