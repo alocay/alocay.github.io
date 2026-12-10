@@ -24,7 +24,7 @@ function Work() {
                 ))}
             </div>
             <a className="work__resume" href={RESUME_URL} download={RESUME_FILENAME}>
-                Download résumé (PDF) <span aria-hidden="true">↓</span>
+                Download resume (PDF) <span aria-hidden="true">↓</span>
             </a>
         </div>
     );
