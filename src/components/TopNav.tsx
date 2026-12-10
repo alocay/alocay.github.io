@@ -1,32 +1,32 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import '../../css/topnav.css';
 
 const NAV_LINKS = [
-    { to: '/exp', label: 'Experience', number: '01' },
-    { to: '/maker', label: 'Maker', number: '02' },
-    { to: '/contact', label: 'Contact', number: '03' },
+    { to: '/work', label: 'Work' },
+    { to: '/projects', label: 'Projects' },
+    { to: '/off-hours', label: 'Off Hours' },
+    { to: '/contact', label: 'Contact' },
 ];
 
 function TopNav() {
-    const { pathname } = useLocation();
     return (
-        <nav className="topnav">
-            <Link to="/" className="topnav__home">AL</Link>
-            <div className="topnav__divider" />
-            <div className="topnav__links">
-                {NAV_LINKS.map(({ to, label, number }) => (
-                    <Link
-                        key={to}
-                        to={to}
-                        className={`topnav__link${pathname === to ? ' topnav__link--active' : ''}`}
-                    >
-                        <span className="topnav__link-number">{number}</span>
-                        <span className="topnav__link-label">{label}</span>
-                    </Link>
-                ))}
+        <header className="topnav">
+            <div className="topnav__inner">
+                <Link to="/" className="topnav__name">Armando Locay</Link>
+                <nav className="topnav__links" aria-label="Main">
+                    {NAV_LINKS.map(({ to, label }) => (
+                        <NavLink
+                            key={to}
+                            to={to}
+                            className={({ isActive }) => `topnav__link${isActive ? ' topnav__link--active' : ''}`}
+                        >
+                            {label}
+                        </NavLink>
+                    ))}
+                </nav>
             </div>
-        </nav>
+        </header>
     );
 }
 

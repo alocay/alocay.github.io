@@ -1,0 +1,52 @@
+.off-hours__count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  letter-spacing: 0;
+  color: var(--color-text-faint);
+}
+
+.off-hours__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-hairline);
+}
+
+/* FadeInImage sets a fixed inline size; let the grid size the thumbnails instead. */
+.off-hours__grid div.image-container,
+.off-hours__grid figure.loaded-image,
+.off-hours__grid img.image-preload {
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.off-hours__grid div.image-container {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-hairline);
+}
+
+.off-hours__grid figure.loaded-image,
+.off-hours__grid img.image-preload {
+  height: 100% !important;
+}
+
+.off-hours__grid div.image-container img.image-final {
+  transition: opacity 0.6s ease, transform 0.3s ease;
+}
+
+.off-hours__grid div.image-container:hover img.image-final {
+  transform: scale(1.03);
+}
+
+.off-hours__soon {
+  margin: 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--color-hairline);
+  border-bottom: 1px solid var(--color-hairline);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}

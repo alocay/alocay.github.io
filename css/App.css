@@ -8,8 +8,11 @@ html, body {
 
 body {
   background-color: var(--color-bg);
-  font-family: 'Helvetica Neue', Arial, sans-serif;
-  color: var(--color-text-primary);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
 *, *::before, *::after {
@@ -25,6 +28,16 @@ a {
   color: inherit;
 }
 
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
 .root-container {
   width: 100%;
   min-height: 100vh;
@@ -32,16 +45,10 @@ a {
   flex-direction: column;
 }
 
-/* ── Gallery (FadeInImage + LightBox — do not remove) ── */
-
-div.gallery {
-  display: flex;
-  flex-wrap: wrap;
-}
+/* ── Gallery (FadeInImage + LightBox) ── */
 
 div.image-container {
   position: relative;
-  margin: 0 10px 10px 10px;
 }
 
 div.image-container:hover {
@@ -51,41 +58,46 @@ div.image-container:hover {
 div.image-container figure.loaded-image {
   position: absolute;
   z-index: 2;
-  top: 0; right: 0; bottom: 0; left: 0;
+  inset: 0;
 }
 
 div.image-container figure.loaded-image img.image-final {
   width: 100%;
   height: 100%;
+  object-fit: cover;
   opacity: 0;
-  transition: opacity 1s ease;
+  transition: opacity 0.6s ease;
 }
 
 div.image-container figure.loaded-image img.image-final.image-fade-in {
   opacity: 1;
 }
 
+div.image-container figure.loaded-image figcaption:empty {
+  display: none;
+}
+
 div.image-container figure.loaded-image figcaption {
-  overflow-wrap: normal;
-  text-align: left;
+  margin-top: 10px;
+  font-size: 13px;
   color: var(--color-text-secondary);
-  background-color: rgba(0, 0, 0, 0.7);
 }
 
 div.image-container img.image-preload {
   position: absolute;
   z-index: 1;
-  top: 0; right: 0; bottom: 0; left: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 div.light-box {
-  position: absolute;
-  z-index: 10;
-  top: 0; left: 0; bottom: 0;
-  margin-top: 0;
-  width: 100vw;
-  background-color: rgba(0, 0, 0, 0.7);
-  overflow: auto;
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  background-color: rgba(244, 244, 241, 0.96);
+  cursor: zoom-out;
 }
 
 div.light-box .light-box-image {
@@ -93,4 +105,28 @@ div.light-box .light-box-image {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  max-width: 92vw;
+  max-height: 85vh;
+}
+
+div.light-box div.image-container,
+div.light-box figure.loaded-image,
+div.light-box img.image-preload {
+  max-width: 92vw !important;
+  max-height: 85vh !important;
+}
+
+div.light-box .light-box-image figure.loaded-image img.image-final,
+div.light-box .light-box-image img.image-preload {
+  object-fit: contain;
+}
+
+div.light-box .light-box-image figure.loaded-image {
+  display: flex;
+  flex-direction: column;
+}
+
+div.light-box .light-box-image figure.loaded-image img.image-final {
+  min-height: 0;
+  flex: 1;
 }

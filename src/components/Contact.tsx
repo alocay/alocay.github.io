@@ -1,25 +1,23 @@
 import React from 'react';
+import { CONTACT_LINKS } from './data';
 import '../../css/contact.css';
-
-const LINKS = [
-    { platform: 'Email', label: 'alocay@gmail.com', href: 'mailto:alocay@gmail.com' },
-    { platform: 'GitHub', label: 'github.com/alocay', href: 'https://github.com/alocay' },
-    { platform: 'LinkedIn', label: 'linkedin.com/in/armandolocay', href: 'https://www.linkedin.com/in/armandolocay' },
-    { platform: 'Stack Overflow', label: 'stackoverflow.com', href: 'https://stackoverflow.com/users/278447/fizz?tab=profile' },
-];
 
 function Contact() {
     return (
-        <div className="contact">
-            <div className="contact__label">Get in touch</div>
-            <div className="contact__links">
-                {LINKS.map(({ platform, label, href }) => (
-                    <div className="contact__link-row" key={platform}>
-                        <span className="contact__link-platform">{platform}</span>
-                        <a className="contact__link-value" href={href} target="_blank" rel="noopener noreferrer">
-                            {label}
-                        </a>
-                    </div>
+        <div className="page">
+            <h1 className="page__title">Contact<span className="page__dot">.</span></h1>
+            <p className="page__intro">Fort Lauderdale, FL. Open to talking about agents, GraphQL, or EVE.</p>
+            <div className="contact__list">
+                {CONTACT_LINKS.map(({ label, href, external }) => (
+                    <a
+                        key={label}
+                        className="contact__link"
+                        href={href}
+                        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                        <span>{label}</span>
+                        <span className="contact__arrow" aria-hidden="true">{external ? '↗' : '→'}</span>
+                    </a>
                 ))}
             </div>
         </div>
