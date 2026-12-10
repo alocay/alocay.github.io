@@ -25,7 +25,7 @@ module.exports = {
                 use: [ MiniCssExtractPlugin.loader, 'css-loader' ]
             },
             {
-                test: /\.(gif|png|jpe?g|svg)$/i,
+                test: /\.(gif|png|jpe?g|svg|woff2?|pdf)$/i,
                 type: 'asset/resource',
                 generator: {
                     filename: '[name][ext]',

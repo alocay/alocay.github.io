@@ -1,13 +1,8 @@
 import React from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import FlipLabelPool from './FlipLabel/FlipLabelPool';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, NOW_URL, SELECTED_PROJECTS } from './data';
 import '../../css/home.css';
-
-const NAV_ITEMS = [
-    { number: '01', label: 'Experience', to: '/exp' },
-    { number: '02', label: 'Maker', to: '/maker' },
-    { number: '03', label: 'Contact', to: '/contact' },
-];
 
 const TAGLINE_WORDS = [
     'Artist',
@@ -16,58 +11,71 @@ const TAGLINE_WORDS = [
     'Brewer',
     'Hiker',
     'Traveler',
-    'Enthusiast',
-    'Dog Lover',
     'Reader',
     'Photographer',
     'Pathfinder',
+    'Dog Lover',
 ];
 
 function Home() {
-    const navigate = useNavigate();
     return (
         <div className="home">
-            <nav className="home__nav">
-                <Link to="/" className="home__nav-monogram">AL</Link>
-                <div className="home__nav-divider" />
-                <div className="home__nav-items">
-                    {NAV_ITEMS.map(({ number, label, to }) => (
-                        <button
-                            key={to}
-                            className="home__nav-item"
-                            onClick={() => navigate(to)}
-                        >
-                            <span className="home__nav-number">{number}</span>
-                            <span className="home__nav-label">{label}</span>
-                        </button>
-                    ))}
-                </div>
-            </nav>
-            <div className="home__hero">
-                <div className="home__label">Software Engineer</div>
+            <section className="home__hero">
+                <div className="home__kicker">Senior Software Engineer</div>
                 <h1 className="home__name">
-                    ARMANDO<br />
-                    LOCAY<span className="home__period">.</span>
+                    Armando<br />Locay<span className="page__dot">.</span>
                 </h1>
-                <div className="home__tagline-row">
-                    <div className="home__dash" />
-                    <div className="home__tagline">
-                        <span>Developer · Maker · </span>
-                        <FlipLabelPool labels={TAGLINE_WORDS} />
-                    </div>
+                <div className="home__tagline">
+                    <span>Engineer&nbsp;·&nbsp;</span>
+                    <span className="home__flip"><FlipLabelPool labels={TAGLINE_WORDS} /></span>
                 </div>
-                <div className="home__about">
-                    <p className="home__about-bio">
-                        Software engineer with 10+ years building products across tech,
-                        defense, and more. I design and write code by day and make art,
-                        woodwork, mead, and tools by night.
+            </section>
+
+            <section className="home__cols">
+                <div>
+                    <div className="section-label">Now</div>
+                    <p className="home__now">
+                        Building{' '}
+                        <a className="home__now-link" href={NOW_URL} target="_blank" rel="noopener noreferrer">
+                            GraphOS Agent Services
+                        </a>{' '}
+                        at Apollo GraphQL: governance and access policy for AI agents.
+                    </p>
+                    <p className="home__bio">
+                        15 years across Microsoft, Northrop Grumman, OfferUp and Apollo GraphQL.
+                        Background in high-volume data pipelines and distributed backend services.
+                        Off the clock: EVE Online tools, Discord bots, art and woodworking.
                     </p>
                 </div>
-            </div>
-            <div className="home__footer">
-                <span className="home__site-handle">alocay.github.io</span>
-                <span className="home__year">2026</span>
-            </div>
+                <div>
+                    <div className="section-label">Selected projects</div>
+                    <div className="home__projects">
+                        {SELECTED_PROJECTS.map((p) => (
+                            <a
+                                key={p.name}
+                                className="home__project"
+                                href={p.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span className="home__project-name">{p.name}</span>
+                                <span className="home__project-blurb">{p.blurb}</span>
+                                <span className="home__project-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        ))}
+                    </div>
+                    <Link to="/projects" className="home__all">All projects →</Link>
+                </div>
+            </section>
+
+            <footer className="home__footer">
+                <span>Fort Lauderdale, FL</span>
+                <span className="home__footer-links">
+                    <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href={`mailto:${EMAIL}`}>Email</a>
+                </span>
+            </footer>
         </div>
     );
 }
