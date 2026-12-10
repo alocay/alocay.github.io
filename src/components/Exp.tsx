@@ -6,24 +6,43 @@ type Tab = 'professional' | 'projects';
 const PROFESSIONAL = [
     {
         company: 'Apollo GraphQL',
-        dates: '2025 – Present',
+        role: 'Senior Software Development Engineer',
+        dates: 'Apr 2025 – Present',
         current: true,
-        description: 'Building the Apollo MCP Server as well as API/MCP gateways for the Apollo ecosystem. Working on expanding the developer tooling and platform features for the Apollo Studio ecosystem.',
+        bullets: [
+            'Built and shipped the first versions of the open-source Apollo MCP Server (Rust), which exposes GraphQL operations as tools AI agents can call.',
+            'Helped design and build GraphOS Agent Services: a governance layer enforcing field-level GraphQL access policies, auditing, and PII protection for AI agents.',
+            'Shipped backend and frontend features for GraphOS Studio.',
+        ],
     },
     {
         company: 'OfferUp',
-        dates: 'April 2020 – December 2024',
-        description: 'Various backend Spring microservices for importing millions of jobs and property rentals, handling searching, and direct job posts. Internal administration web application for use by customer service, sales, and other engineers.',
+        role: 'Senior Software Development Engineer',
+        dates: 'Apr 2020 – Dec 2024',
+        bullets: [
+            'Designed an ingestion system importing ~5 million job listings and 500,000 property rentals daily.',
+            'Built backend services and REST APIs for job search, job posting, and property rental search.',
+            'Built and maintained the internal Admin web app used by customer service, sales, and engineering.',
+            'Led system design efforts and mentored new developers.',
+        ],
     },
     {
         company: 'Northrop Grumman',
-        dates: 'Sep 2015 – March 2020',
-        description: 'Wideband Remote Monitoring Sensor (WRMS) application — a desktop and web application for monitoring satellite data and alerting on anomalies.',
+        role: 'Principal Software Engineer',
+        dates: 'Sep 2015 – Mar 2020',
+        bullets: [
+            'Designed and built systems and microservices for monitoring US Army satellite communications.',
+            'Built full-stack features across web frontends, a desktop application, and backend services.',
+        ],
     },
     {
         company: 'Microsoft',
-        dates: 'June 2011 – Sep 2015',
-        description: 'Windows Phone Companion Application for Windows 8. Windows Phone Podcast Application. Microsoft Maps platform components for Windows 10 and Windows Phone.',
+        role: 'Software Engineer II',
+        dates: 'Jun 2011 – Sep 2015',
+        bullets: [
+            'Built Windows Phone apps for media management (Windows Phone Companion) and podcasts.',
+            'Developed the Microsoft Maps platform in C++ for Windows Phone and Windows 10.',
+        ],
     },
 ];
 
@@ -34,24 +53,21 @@ type Project = {
     dates: string;
     description: string;
     links: ProjectLink[];
-    aiAssisted?: boolean;
 };
 
 const EVE_TOOLS: Project[] = [
     {
-        name: 'Loss Ledger',
+        name: 'evefleet.club',
         dates: '2026',
-        description: 'ISK loss/kill aggregator for EVE alliances, characters, and sov systems — top victims, ships, and system breakdowns.',
-        aiAssisted: true,
+        description: 'Shared live EVE Online star map for a fleet: pilots appear on the map as they jump, with their ship. Roster, fleet groups, wormhole trails, and owner/admin moderation, built on eve-starmap.',
         links: [
-            { label: 'Live site', url: 'https://eve-loss.netlify.app' },
+            { label: 'Live site', url: 'https://evefleet.club' },
         ],
     },
     {
         name: 'Wormhole Broker',
         dates: '2026',
         description: 'Marketplace for buying and selling wormhole systems in EVE Online — browse, list, and manage listings with EVE SSO auth.',
-        aiAssisted: true,
         links: [
             { label: 'Live site', url: 'https://wormhole.sale' },
         ],
@@ -60,7 +76,6 @@ const EVE_TOOLS: Project[] = [
         name: 'Wallet Lens',
         dates: '2026',
         description: 'EVE Online wallet ledger analysis tool.',
-        aiAssisted: true,
         links: [
             { label: 'GitHub', url: 'https://github.com/alocay/eve-ledger' },
         ],
@@ -72,7 +87,6 @@ const PACKAGES: Project[] = [
         name: 'eve-starmap',
         dates: '2026',
         description: 'EVE Online starmap rendering library — core renderer plus a React wrapper, with heatmap, region-label, and route-lookup layers.',
-        aiAssisted: true,
         links: [
             { label: 'npm: eve-starmap', url: 'https://www.npmjs.com/package/eve-starmap' },
             { label: 'npm: eve-starmap-react', url: 'https://www.npmjs.com/package/eve-starmap-react' },
@@ -81,15 +95,18 @@ const PACKAGES: Project[] = [
     },
 ];
 
-const OLDER_PROJECTS: Project[] = [
+const BOTS: Project[] = [
     {
         name: 'Announcord',
-        dates: '2018 – 2023',
-        description: 'Discord bot that announces users entering and exiting voice channels using Amazon Polly TTS with customizable greetings and voice options.',
+        dates: '2018 – 2026',
+        description: 'Discord bot that announces who joins or leaves a voice channel, out loud, using Amazon Polly. Configured with slash commands: per-server and per-member voices, messages, and name pronunciation.',
         links: [
             { label: 'GitHub', url: 'https://github.com/alocay/announcord' },
         ],
     },
+];
+
+const OLDER_PROJECTS: Project[] = [
     {
         name: 'React Fuzzy / FuzzyJS',
         dates: '2014 – 2018',
@@ -119,7 +136,6 @@ function ProjectEntry({ project }: { project: Project }) {
         <div className="exp__entry">
             <div className="exp__project-name">
                 {project.name}
-                {project.aiAssisted && <span className="exp__ai-badge">AI Assisted</span>}
             </div>
             <div className="exp__dates">{project.dates}</div>
             <p className="exp__description">{project.description}</p>
@@ -191,8 +207,11 @@ function Exp() {
                                 <span className="exp__company">{entry.company}</span>
                                 {entry.current && <span className="exp__current-badge">Current</span>}
                             </div>
+                            <div className="exp__role">{entry.role}</div>
                             <div className="exp__dates">{entry.dates}</div>
-                            <p className="exp__description">{entry.description}</p>
+                            <ul className="exp__bullets">
+                                {entry.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                            </ul>
                         </div>
                     ))}
                 </div>
@@ -201,13 +220,18 @@ function Exp() {
             {activeTab === 'projects' && (
                 <div>
                     <div className="exp__subsection">
-                        <h3 className="exp__subsection-heading">EVE Online Tools</h3>
-                        {EVE_TOOLS.map((project) => <ProjectEntry project={project} key={project.name} />)}
+                        <h3 className="exp__subsection-heading">Discord Bots</h3>
+                        {BOTS.map((project) => <ProjectEntry project={project} key={project.name} />)}
                     </div>
 
                     <div className="exp__subsection">
                         <h3 className="exp__subsection-heading">Packages &amp; Libraries</h3>
                         {PACKAGES.map((project) => <ProjectEntry project={project} key={project.name} />)}
+                    </div>
+
+                    <div className="exp__subsection">
+                        <h3 className="exp__subsection-heading">EVE Online Tools</h3>
+                        {EVE_TOOLS.map((project) => <ProjectEntry project={project} key={project.name} />)}
                     </div>
 
                     <div className="exp__subsection">
