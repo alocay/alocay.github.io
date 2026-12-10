@@ -115,20 +115,6 @@ const OLDER_PROJECTS: Project[] = [
             { label: 'View', url: 'https://alocay.github.io/react-image-fuzzy' },
         ],
     },
-    {
-        name: 'Potential Fields / Flies',
-        dates: '2014',
-        description: 'Potential fields visualization and boids flock algorithm visualization, both built with paper.js.',
-        links: [],
-    },
-    {
-        name: 'Escape',
-        dates: '2014',
-        description: 'A mini-game exploring masking and shadows using paper.js.',
-        links: [
-            { label: 'View', url: 'https://alocay.github.io/escape-minigame/' },
-        ],
-    },
 ];
 
 function ProjectEntry({ project }: { project: Project }) {
